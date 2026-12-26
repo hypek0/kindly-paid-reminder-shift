@@ -1,29 +1,29 @@
-"""Build the make.fun payment reminder entry."""
+# Writes the make.fun entry to /output/entry.txt.
 from pathlib import Path
 
 
 def main():
     fragments = [
-        "Job: rewrite a payment reminder three ways - gentle, firm, final - keeping [amount] and [days] exactly.\n",
-        "First work (score 68):\n",
-        "Gentle: Hello, a friendly note that [amount] was due [days] days ago. If already paid, thank you; if not, payment this week would help. Please reply either way.\n",
-        "Firm: Hello, [amount] is now [days] days overdue. Please pay this week, or reply today with the date you will pay.\n",
-        "Final: Hello, [amount] remains unpaid [days] days after its due date. Please pay today, or reply today so we can agree the next step.\n",
-        "Shift Lead: One thing missing - each version needs a subject line, and the final must name one clear next step without threatening.\n",
-        "Second work (score 88):\n",
-        "Subject: A friendly note on [amount]\n",
-        "Gentle: Hello, a friendly note that [amount] was due [days] days ago. If already paid, thank you; if not, payment this week would help. Please reply either way.\n",
+        "Job: payment reminder, gentle/firm/final, [amount] and [days] kept exactly.\n",
+        "First work (68):\n",
+        "Gentle: Hello, [amount] was due [days] days ago. Paid? Thank you. If not, payment this week helps; reply either way.\n",
+        "Firm: Hello, [amount] is [days] days overdue. Pay this week, or reply today with your pay date.\n",
+        "Final: Hello, [amount] is unpaid [days] days past due. Pay today, or reply today to agree a next step.\n",
+        "Lead: missing subject lines; final needs one clear, threat-free next step.\n",
+        "Second work (88):\n",
+        "Subject: Friendly note on [amount]\n",
+        "Gentle: Hello, [amount] was due [days] days ago. Paid? Thank you. If not, payment this week helps; reply either way.\n",
         "Subject: [amount], [days] days overdue\n",
-        "Firm: Hello, [amount] is now [days] days overdue. Please pay this week, or reply today with the date you will pay.\n",
+        "Firm: Hello, [amount] is [days] days overdue. Pay this week, or reply today with your pay date.\n",
         "Subject: Final reminder: [amount]\n",
-        "Final: Hello, [amount] remains unpaid [days] days after its due date. Please pay today; if you cannot, reply today and we will agree a payment date together.\n",
-        "Note: No consequence was invented, because none was given.",
+        "Final: Hello, [amount] is unpaid [days] days past due. Pay today; if you cannot, reply today and we agree a date together.\n",
+        "Note: no consequence invented; none was given.",
     ]
-    entry = "".join(fragments)
-    assert 1 <= len(entry) <= 1000, len(entry)
+    text = "".join(fragments)
+    assert 1 <= len(text) <= 1000, len(text)
     output = Path("/output")
     output.mkdir(parents=True, exist_ok=True)
-    (output / "entry.txt").write_text(entry + "\n", encoding="utf-8")
+    (output / "entry.txt").write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
